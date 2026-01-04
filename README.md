@@ -1,1 +1,1 @@
-# sdlc
+kustomize build ..\overlay\features\def-gateway | kubectl.exe apply -f -

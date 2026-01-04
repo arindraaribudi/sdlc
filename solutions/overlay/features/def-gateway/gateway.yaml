@@ -1,0 +1,20 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: envoy-gateway
+  annotations:
+    cert-manager.io/cluster-issuer: selfsigned-issuer
+spec:
+  gatewayClassName: envoy
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: "*.aribudi.com"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: auto-gateway-cert
